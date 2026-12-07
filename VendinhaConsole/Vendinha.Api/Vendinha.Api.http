@@ -1,0 +1,51 @@
+@Vendinha.Api_HostAddress = http://localhost:5281
+
+### Listar clientes (10 por página, do que mais deve para o que menos deve)
+GET {{Vendinha.Api_HostAddress}}/api/cliente?pagina=1
+Accept: application/json
+
+### Buscar clientes pelo nome
+GET {{Vendinha.Api_HostAddress}}/api/cliente?busca=maria&pagina=1
+Accept: application/json
+
+### Cadastrar cliente
+POST {{Vendinha.Api_HostAddress}}/api/cliente
+Content-Type: application/json
+
+{
+  "nomeCompleto": "Maria da Silva",
+  "cpf": "529.982.247-25",
+  "dataNascimento": "1990-05-10",
+  "email": "maria@email.com"
+}
+
+### Detalhes do cliente (com as dívidas)
+GET {{Vendinha.Api_HostAddress}}/api/cliente/1
+
+### Atualizar cliente
+PUT {{Vendinha.Api_HostAddress}}/api/cliente/1
+Content-Type: application/json
+
+{
+  "nomeCompleto": "Maria da Silva Souza",
+  "cpf": "52998224725",
+  "dataNascimento": "1990-05-10",
+  "email": "maria.souza@email.com"
+}
+
+### Excluir cliente
+DELETE {{Vendinha.Api_HostAddress}}/api/cliente/1
+
+### Listar dívidas do cliente
+GET {{Vendinha.Api_HostAddress}}/api/cliente/1/dividas
+
+### Cadastrar dívida (só uma em aberto por cliente)
+POST {{Vendinha.Api_HostAddress}}/api/cliente/1/dividas
+Content-Type: application/json
+
+{
+  "valor": 49.90
+}
+
+### Marcar dívida como paga
+PUT {{Vendinha.Api_HostAddress}}/api/cliente/1/dividas/1/pagar
